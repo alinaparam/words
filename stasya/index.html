@@ -1,0 +1,350 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Стася 2.0 · My words</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F5F4F4;--surface:#FFFFFF;--ink:#2D2A2A;--muted:#8A8585;--line:#E8E6E6;--acc:#444141;--acc2:#5C8F7B;--ok:#3E9467;--okbg:#E7F3EC;--bad:#D0574F;--badbg:#FBE8E6;--warn:#C98A2B;--chip:#F2F1F1;--card:#FAFAFA;--field:#F5F4F4;--sel:#E4E2E2;--over:#E3EFE9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 80px}
+h1,h2{font-family:Manrope,sans-serif;font-weight:800;margin:0;letter-spacing:-.01em}
+header h1{font-size:clamp(28px,6vw,40px);line-height:1.15}
+header p{color:#5E5A5A;margin:10px 0 0;max-width:680px;font-size:16px}
+.ses{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 18px;margin:16px 0 0;box-shadow:0 2px 10px rgba(0,0,0,.06);font-weight:700}
+.ses .t{color:var(--muted);font-size:14px}.ses .v{font-size:20px;font-weight:800}.ses .n{color:var(--muted);font-size:14px}
+.ses.hi .v{color:var(--ok)}.ses.mid .v{color:var(--warn)}.ses.lo .v{color:var(--bad)}
+.bar{margin:18px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.lbl{font:800 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 15px Manrope,sans-serif;cursor:pointer;border-radius:12px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 14px;transition:.15s}
+button:hover{border-color:var(--acc2)}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.btn{background:var(--acc);border-color:var(--acc);color:#fff}
+.prog{display:flex;align-items:center;gap:12px;margin-top:12px;font-weight:700;font-size:14px;color:var(--muted)}
+.prog .track{flex:1;height:8px;background:var(--chip);border-radius:9px;overflow:hidden}.prog .track i{display:block;height:100%;background:var(--ok);width:0;transition:.4s}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modes button{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;padding:10px 12px}
+.modes button small{font-weight:500;font-size:12px;color:var(--muted)}.modes button.on small{color:#FBEDE3}
+@media(max-width:640px){.modes{grid-template-columns:repeat(2,1fr)}}
+section{box-shadow:0 1px 3px rgba(80,60,40,.06);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0}
+h2{font-size:26px}.sub{color:var(--muted);margin:4px 0 14px}
+.cnt{float:right;font-weight:800;color:var(--acc2)}
+.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:var(--chip)}
+.spk{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:50%;flex:none}
+.spk svg{width:20px;height:20px;fill:currentColor}
+/* flash card */
+.fc{max-width:420px;margin:0 auto;perspective:1200px;cursor:pointer}
+.fc .in{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:440px}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .side{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.fc .back{transform:rotateY(180deg);justify-content:center;text-align:center;padding:24px}
+.fc .w{font:800 26px Manrope,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fc .back .ru{font:800 28px Manrope,sans-serif;color:var(--ink)}
+.fc .back .exs{color:var(--muted);margin-top:14px;font-size:17px}.fc .back .exs b{color:var(--ink)}
+.hint{color:var(--muted);font-size:13px;text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:14px}
+/* quiz */
+.qbox{max-width:560px;margin:0 auto}
+.qhead{display:flex;gap:14px;align-items:center}
+.qhead img{width:150px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;flex:none}
+.qhead .t{font:800 22px Manrope,sans-serif}
+.qhead .t small{display:block;font:500 14px Manrope,sans-serif;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.opts button{padding:12px;text-align:left}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+@media(max-width:520px){.fc .in{min-height:375px}.opts{grid-template-columns:1fr}.qhead img{width:110px}.qhead .t{font-size:20px}}
+.sent{font-size:20px;line-height:1.9;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.sent input,.tin{font:700 18px Manrope,sans-serif;background:var(--field);color:var(--ink);border:none;border-bottom:2px solid var(--acc2);padding:2px 8px;min-width:8ch;text-align:center;border-radius:6px 6px 0 0}
+.tin{width:100%;text-align:left;padding:10px 12px;margin-top:14px;font-size:20px}
+input:focus{outline:none;border-color:var(--acc)}
+.fb{margin-top:12px;font-weight:700;min-height:1.6em;text-align:center}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.warn{color:var(--warn)}.tr{color:var(--muted);font-size:16px;font-weight:600}
+.situ{font:600 20px/1.5 Manrope,sans-serif;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:14px;padding:16px}
+/* match */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol button{display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;padding:6px 10px}
+.mcol img{width:56px;height:42px;object-fit:cover;border-radius:8px;flex:none}
+.mcol button.sel{border-color:var(--acc);background:var(--sel)}
+.mcol button.done{background:var(--okbg);border-color:var(--ok);opacity:.55;cursor:default}
+.mcol button.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mcol button.shake{border-color:var(--bad)}
+/* text */
+.text{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;line-height:2.5;font-size:17px}
+.slot{display:inline-block;min-width:110px;border-bottom:2px dashed var(--acc2);text-align:center;padding:0 6px;margin:0 2px;line-height:1.6;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted)}
+.slot.over,.slot.armed{background:var(--over)}
+.slot.ok{border:none;background:var(--okbg);color:var(--ok);font-weight:800;cursor:default}
+.slot.bad{background:var(--badbg)}
+.bank{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;position:sticky;top:6px;z-index:3;background:var(--surface);padding:8px 0}
+.bank button{cursor:grab;font-weight:600}.bank button.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+/* player */
+.pl{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px 14px 6px 6px;margin-top:12px}
+.pl input[type=range]{flex:1;accent-color:var(--acc)}
+.pl .tm{font:600 13px Manrope,sans-serif;color:var(--muted);min-width:80px;text-align:right}
+.res{text-align:center;padding:16px}
+.res .big{font:800 48px Manrope,sans-serif;color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.list .it{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+.list .it img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.list .it div{padding:6px 10px;font-weight:700;font-size:14px}.list .it small{display:block;color:var(--muted);font-weight:500}
+.list .it div{position:relative;padding-right:30px}.lsp{position:absolute;right:8px;top:8px;width:18px;height:18px;color:var(--muted)}.lsp svg{width:18px;height:18px;fill:currentColor}
+.empty{color:var(--muted);text-align:center;padding:30px}
+@media(max-width:640px){.bank{flex-wrap:nowrap;overflow-x:auto;padding:8px 2px}.bank button{flex:none}}
+</style></head><body><div class="wrap">
+<header><h1>Стася 2.0</h1><p>Стася, это твои новые слова — уже 2.0! Тренируй их сколько хочешь: карточки с картинками (с Феликсом 🐥), произношение каждого слова, пары, предложения, ситуации и истории про Stray Kids.</p></header>
+<div class="ses" id="ses"><span class="t">🎯 Точность за сессию</span><span class="v" id="sesV">—</span><span class="n" id="sesN">ответь на первое задание</span></div>
+<div class="bar"><div class="lbl">Набор слов</div><div class="chips" id="filters"></div>
+</div>
+<div class="bar"><div class="lbl">Тренировка</div><div class="modes" id="modes"></div></div>
+<section id="stage"></section>
+</div>
+<script>
+const DATA = {"student": "Стася", "title": "Стася 2.0 · My words", "sets": {"1": "Набор 1 · слова 1–101"}, "words": [{"id": "always", "en": "always", "ru": "всегда", "m": "2026-12", "ex": [{"t": "Felix ___ smiles on stage.", "a": ["always"]}, {"t": "I ___ drink tea in the morning.", "a": ["always"]}], "set": 1}, {"id": "usually", "en": "usually", "ru": "обычно", "m": "2026-12", "ex": [{"t": "I ___ get up at seven.", "a": ["usually"]}, {"t": "Felix ___ eats breakfast with the members.", "a": ["usually"]}], "set": 1}, {"id": "often", "en": "often", "ru": "часто", "m": "2026-12", "ex": [{"t": "Felix ___ bakes brownies for Stray Kids.", "a": ["often"]}, {"t": "I ___ listen to K-pop on the bus.", "a": ["often"]}], "set": 1}, {"id": "sometimes", "en": "sometimes", "ru": "иногда", "m": "2026-12", "ex": [{"t": "I ___ watch TV in the evening.", "a": ["sometimes"]}, {"t": "Felix ___ dances in the kitchen.", "a": ["sometimes"]}], "set": 1}, {"id": "rarely", "en": "rarely", "ru": "редко", "m": "2026-12", "ex": [{"t": "Felix ___ gets angry. He is very kind.", "a": ["rarely"]}, {"t": "I ___ eat fast food.", "a": ["rarely"]}], "set": 1}, {"id": "never", "en": "never", "ru": "никогда", "m": "2026-12", "ex": [{"t": "My cat ___ eats vegetables.", "a": ["never"]}, {"t": "Felix ___ forgets his fans.", "a": ["never"]}], "set": 1}, {"id": "business", "en": "It’s none of your business", "ru": "не твоё дело", "m": "2026-12", "ex": [{"t": "Where are you going? — ___!", "a": ["it's none of your business", "none of your business"]}, {"t": "How much money do you have? — ___!", "a": ["it's none of your business", "none of your business"]}], "set": 1}, {"id": "rice", "en": "rice", "ru": "рис", "m": "2026-12", "ex": [{"t": "In Korea people eat a lot of ___.", "a": ["rice"]}, {"t": "I cook ___ with chicken.", "a": ["rice"]}], "set": 1}, {"id": "onion", "en": "onion", "ru": "лук", "m": "2026-12", "ex": [{"t": "I cry when I cut an ___.", "a": ["onion"]}, {"t": "Put the ___ in the soup.", "a": ["onion"]}], "set": 1}, {"id": "carrot", "en": "carrot", "ru": "морковь", "m": "2026-12", "ex": [{"t": "Rabbits love ___s.", "a": ["carrot"]}, {"t": "An orange ___ is good for your eyes.", "a": ["carrot"]}], "set": 1}, {"id": "vegetables", "en": "vegetables", "ru": "овощи", "m": "2026-12", "ex": [{"t": "Eat your ___! They are good for you.", "a": ["vegetables"]}, {"t": "Carrots and onions are ___.", "a": ["vegetables"]}], "set": 1}, {"id": "loaf", "en": "loaf", "ru": "буханка", "m": "2026-12", "ex": [{"t": "I buy a ___ of bread every morning.", "a": ["loaf"]}, {"t": "Felix bakes a big ___ of bread.", "a": ["loaf"]}], "set": 1}, {"id": "zucchini", "en": "zucchini", "ru": "кабачок", "m": "2026-12", "ex": [{"t": "A ___ is long and green.", "a": ["zucchini"]}, {"t": "Mum fries ___ with garlic.", "a": ["zucchini"]}], "set": 1}, {"id": "mushroom", "en": "mushroom", "ru": "гриб", "m": "2026-12", "ex": [{"t": "I put a ___ on my pizza.", "a": ["mushroom"]}, {"t": "This ___ is from the forest.", "a": ["mushroom"]}], "set": 1}, {"id": "thief", "en": "thief", "ru": "вор", "m": "2026-12", "ex": [{"t": "A ___ takes things that are not his.", "a": ["thief"]}, {"t": "The ___ is running from the police!", "a": ["thief"]}], "set": 1}, {"id": "bakery", "en": "bakery", "ru": "хлебный отдел, пекарня", "m": "2026-12", "ex": [{"t": "Bread and cakes are in the ___.", "a": ["bakery"]}, {"t": "Felix works in a ___ in the video.", "a": ["bakery"]}], "set": 1}, {"id": "dairy", "en": "dairy", "ru": "молочный отдел, молочные продукты", "m": "2026-12", "ex": [{"t": "Milk and cheese are in the ___ section.", "a": ["dairy"]}, {"t": "Go to ___ — we need yogurt.", "a": ["dairy"]}], "set": 1}, {"id": "fruitveg", "en": "fruit and vegetables", "ru": "фрукты и овощи", "m": "2026-12", "ex": [{"t": "Apples and carrots are in ___.", "a": ["fruit and vegetables"]}, {"t": "Where is ___? I need bananas.", "a": ["fruit and vegetables"]}], "set": 1}, {"id": "meatfish", "en": "meat and fish", "ru": "мясо и рыба", "m": "2026-12", "ex": [{"t": "Chicken and salmon are in ___.", "a": ["meat and fish"]}, {"t": "I don’t eat ___. I’m vegetarian.", "a": ["meat and fish"]}], "set": 1}, {"id": "frozen", "en": "frozen food", "ru": "замороженные продукты", "m": "2026-12", "ex": [{"t": "Ice cream is in ___.", "a": ["frozen food"]}, {"t": "Pizza from ___ is quick to cook.", "a": ["frozen food"]}], "set": 1}, {"id": "drinks", "en": "drinks", "ru": "напитки", "m": "2026-12", "ex": [{"t": "Juice and water are in ___.", "a": ["drinks"]}, {"t": "Let’s buy ___ for the party.", "a": ["drinks"]}], "set": 1}, {"id": "checkout", "en": "checkout", "ru": "касса", "m": "2026-12", "ex": [{"t": "Pay at the ___, please.", "a": ["checkout"]}, {"t": "There is a long queue at the ___.", "a": ["checkout"]}], "set": 1}, {"id": "wherefind", "en": "Where can I find…?", "ru": "где я могу найти…?", "m": "2026-12", "ex": [{"t": "Excuse me! ___ milk?", "a": ["where can i find", "where can i find…?", "where can i find?"]}, {"t": "Hi! ___ the bakery?", "a": ["where can i find", "where can i find…?", "where can i find?"]}], "set": 1}, {"id": "wash", "en": "wash", "ru": "мыть", "m": "2026-12", "ex": [{"t": "___ the vegetables first.", "a": ["wash"]}, {"t": "I ___ my hands before dinner.", "a": ["wash"]}], "set": 1}, {"id": "peel", "en": "peel", "ru": "чистить (снимать кожуру)", "m": "2026-12", "ex": [{"t": "___ the carrots and cut them.", "a": ["peel"]}, {"t": "Can you ___ an orange for me?", "a": ["peel"]}], "set": 1}, {"id": "cut", "en": "cut", "ru": "резать", "m": "2026-12", "ex": [{"t": "___ the bread into pieces.", "a": ["cut"]}, {"t": "I ___ the onion with a big knife.", "a": ["cut"]}], "set": 1}, {"id": "boil", "en": "boil", "ru": "кипятить, варить", "m": "2026-12", "ex": [{"t": "___ the water for tea.", "a": ["boil"]}, {"t": "I ___ eggs for breakfast.", "a": ["boil"]}], "set": 1}, {"id": "fry", "en": "fry", "ru": "жарить", "m": "2026-12", "ex": [{"t": "___ the eggs in a pan.", "a": ["fry"]}, {"t": "Felix likes to ___ chicken.", "a": ["fry"]}], "set": 1}, {"id": "mix", "en": "mix", "ru": "смешивать", "m": "2026-12", "ex": [{"t": "___ the flour and the eggs.", "a": ["mix"]}, {"t": "I ___ milk and coffee.", "a": ["mix"]}], "set": 1}, {"id": "add", "en": "add", "ru": "добавлять", "m": "2026-12", "ex": [{"t": "___ some salt to the soup.", "a": ["add"]}, {"t": "___ two eggs and mix.", "a": ["add"]}], "set": 1}, {"id": "pour", "en": "pour", "ru": "наливать", "m": "2026-12", "ex": [{"t": "___ the milk into the bowl.", "a": ["pour"]}, {"t": "Can you ___ me some juice?", "a": ["pour"]}], "set": 1}, {"id": "bake", "en": "bake", "ru": "печь", "m": "2026-12", "ex": [{"t": "Felix loves to ___ brownies.", "a": ["bake"]}, {"t": "I ___ a cake for my mum’s birthday.", "a": ["bake"]}], "set": 1}, {"id": "cook", "en": "cook", "ru": "готовить", "m": "2026-12", "ex": [{"t": "My dad can ___ very well.", "a": ["cook"]}, {"t": "Let’s ___ dinner together!", "a": ["cook"]}], "set": 1}, {"id": "hate", "en": "hate", "ru": "ненавидеть", "m": "2026-12", "ex": [{"t": "I ___ onions. They are terrible!", "a": ["hate", "hates"]}, {"t": "My cat ___s water.", "a": ["hate", "hates"]}], "set": 1}, {"id": "flour", "en": "flour", "ru": "мука", "m": "2026-12", "ex": [{"t": "You need ___ to bake a cake.", "a": ["flour"]}, {"t": "Mix the ___ with milk and eggs.", "a": ["flour"]}], "set": 1}, {"id": "teaspoon", "en": "teaspoon", "ru": "чайная ложка", "m": "2026-12", "ex": [{"t": "Add one ___ of sugar.", "a": ["teaspoon"]}, {"t": "Put a ___ of salt in the soup.", "a": ["teaspoon"]}], "set": 1}, {"id": "step", "en": "step", "ru": "шаг", "m": "2026-12", "ex": [{"t": "___ one: wash the vegetables.", "a": ["step"]}, {"t": "The next ___ is very easy.", "a": ["step"]}], "set": 1}, {"id": "heat", "en": "heat", "ru": "нагревать", "m": "2026-12", "ex": [{"t": "___ the pan before you fry.", "a": ["heat"]}, {"t": "___ the milk, but don’t boil it.", "a": ["heat"]}], "set": 1}, {"id": "stir", "en": "stir", "ru": "помешивать", "m": "2026-12", "ex": [{"t": "___ the soup with a spoon.", "a": ["stir"]}, {"t": "___ the chocolate when it melts.", "a": ["stir"]}], "set": 1}, {"id": "put", "en": "put", "ru": "класть, положить", "m": "2026-12", "ex": [{"t": "___ the cake in the oven.", "a": ["put"]}, {"t": "I ___ my phone on the table.", "a": ["put"]}], "set": 1}, {"id": "piece", "en": "piece", "ru": "кусок, кусочек", "m": "2026-12", "ex": [{"t": "Can I have a ___ of cake?", "a": ["piece"]}, {"t": "Cut the bread into small ___s.", "a": ["piece"]}], "set": 1}, {"id": "melt", "en": "melt", "ru": "растапливать, таять", "m": "2026-12", "ex": [{"t": "___ the chocolate and add the butter.", "a": ["melt", "melts"]}, {"t": "Ice cream ___s in the sun.", "a": ["melt", "melts"]}], "set": 1}, {"id": "pumpkin", "en": "pumpkin", "ru": "тыква", "m": "2026-12", "ex": [{"t": "A ___ is big and orange.", "a": ["pumpkin"]}, {"t": "We make soup from a ___.", "a": ["pumpkin"]}], "set": 1}, {"id": "jackolantern", "en": "jack-o-lantern", "ru": "тыква-фонарь", "m": "2026-12", "ex": [{"t": "There is a ___ with a candle inside.", "a": ["jack-o-lantern"]}, {"t": "Look at my ___ — it has a funny face!", "a": ["jack-o-lantern"]}], "set": 1}, {"id": "carve", "en": "to carve", "ru": "вырезать (по тыкве, дереву)", "m": "2026-12", "ex": [{"t": "Let’s ___ a face on the pumpkin.", "a": ["carve"]}, {"t": "Felix likes to ___ pumpkins on Halloween.", "a": ["carve"]}], "set": 1}, {"id": "costume", "en": "costume", "ru": "костюм (карнавальный)", "m": "2026-12", "ex": [{"t": "What is your Halloween ___?", "a": ["costume"]}, {"t": "Felix wears a vampire ___.", "a": ["costume"]}], "set": 1}, {"id": "witch", "en": "witch", "ru": "ведьма", "m": "2026-12", "ex": [{"t": "The ___ has a black hat.", "a": ["witch"]}, {"t": "I want to be a ___ on Halloween.", "a": ["witch"]}], "set": 1}, {"id": "ghost", "en": "ghost", "ru": "привидение, призрак", "m": "2026-12", "ex": [{"t": "A ___ says “Boo!”", "a": ["ghost"]}, {"t": "Is there a ___ in this house?", "a": ["ghost"]}], "set": 1}, {"id": "skeleton", "en": "skeleton", "ru": "скелет", "m": "2026-12", "ex": [{"t": "A ___ has no skin, only bones.", "a": ["skeleton"]}, {"t": "There is a funny ___ on the door.", "a": ["skeleton"]}], "set": 1}, {"id": "bat", "en": "bat", "ru": "летучая мышь", "m": "2026-12", "ex": [{"t": "A ___ flies at night.", "a": ["bat"]}, {"t": "Vampires and ___s are Halloween animals.", "a": ["bat"]}], "set": 1}, {"id": "spiderweb", "en": "spider web", "ru": "паутина", "m": "2026-12", "ex": [{"t": "There is a ___ in the corner.", "a": ["spider web"]}, {"t": "We decorate the room with a ___.", "a": ["spider web"]}], "set": 1}, {"id": "candy", "en": "candy", "ru": "конфеты, сладости", "m": "2026-12", "ex": [{"t": "Children get a lot of ___ on Halloween.", "a": ["candy"]}, {"t": "I eat too much ___.", "a": ["candy"]}], "set": 1}, {"id": "trickortreat", "en": "trick or treat", "ru": "сладость или гадость", "m": "2026-12", "ex": [{"t": "Kids knock on the door and say “___!”", "a": ["trick or treat"]}, {"t": "Let’s go ___ing!", "a": ["trick or treat"]}], "set": 1}, {"id": "haunted", "en": "haunted house", "ru": "дом с привидениями", "m": "2026-12", "ex": [{"t": "There are ghosts in the ___.", "a": ["haunted house"]}, {"t": "I’m afraid to go into the ___.", "a": ["haunted house"]}], "set": 1}, {"id": "scary", "en": "scary", "ru": "страшный", "m": "2026-12", "ex": [{"t": "This movie is very ___!", "a": ["scary"]}, {"t": "Felix’s costume is ___.", "a": ["scary"]}], "set": 1}, {"id": "decorate", "en": "to decorate", "ru": "украшать", "m": "2026-12", "ex": [{"t": "Let’s ___ the house for Halloween.", "a": ["decorate"]}, {"t": "We ___ the tree in December.", "a": ["decorate"]}], "set": 1}, {"id": "parade", "en": "parade", "ru": "парад, шествие", "m": "2026-12", "ex": [{"t": "There is a big ___ in the street.", "a": ["parade"]}, {"t": "People in costumes walk in a ___.", "a": ["parade"]}], "set": 1}, {"id": "candle", "en": "candle", "ru": "свеча", "m": "2026-12", "ex": [{"t": "Put a ___ in the pumpkin.", "a": ["candle"]}, {"t": "There are ten ___s on my birthday cake.", "a": ["candle"]}], "set": 1}, {"id": "celebrate", "en": "to celebrate", "ru": "праздновать", "m": "2026-12", "ex": [{"t": "We ___ Halloween with friends.", "a": ["celebrate"]}, {"t": "How do you ___ your birthday?", "a": ["celebrate"]}], "set": 1}, {"id": "knock", "en": "to knock", "ru": "стучать", "m": "2026-12", "ex": [{"t": "___ on the door, please.", "a": ["knock", "knocks"]}, {"t": "Somebody ___s on the door at night!", "a": ["knock", "knocks"]}], "set": 1}, {"id": "lightstick", "en": "lightstick", "ru": "лайтстик, световая палочка", "m": "2026-12", "ex": [{"t": "Fans wave a ___ at the concert.", "a": ["lightstick"]}, {"t": "My SKZ ___ is in my bag.", "a": ["lightstick"]}], "set": 1}, {"id": "wave", "en": "wave", "ru": "махать", "m": "2026-12", "ex": [{"t": "___ your lightstick!", "a": ["wave", "waves"]}, {"t": "Felix ___s to his fans.", "a": ["wave", "waves"]}], "set": 1}, {"id": "flash", "en": "flash", "ru": "вспышка", "m": "2026-12", "ex": [{"t": "No ___, please — Felix’s eyes hurt!", "a": ["flash"]}, {"t": "The camera ___ is very bright.", "a": ["flash"]}], "set": 1}, {"id": "turnon", "en": "turn on", "ru": "включать", "m": "2026-12", "ex": [{"t": "___ the light, please. It’s dark.", "a": ["turn on"]}, {"t": "I ___ the TV after school.", "a": ["turn on"]}], "set": 1}, {"id": "turnoff", "en": "turn off", "ru": "выключать", "m": "2026-12", "ex": [{"t": "___ your phone in the cinema.", "a": ["turn off"]}, {"t": "___ the light and go to sleep.", "a": ["turn off"]}], "set": 1}, {"id": "push", "en": "push", "ru": "толкать", "m": "2026-12", "ex": [{"t": "Don’t ___ me!", "a": ["push"]}, {"t": "___ the door to open it.", "a": ["push"]}], "set": 1}, {"id": "stand", "en": "stand", "ru": "стоять", "m": "2026-12", "ex": [{"t": "Fans ___ in a long queue.", "a": ["stand", "stands"]}, {"t": "Felix ___s next to Han in the photo.", "a": ["stand", "stands"]}], "set": 1}, {"id": "standup", "en": "stand up", "ru": "вставать", "m": "2026-12", "ex": [{"t": "___ and dance with me!", "a": ["stand up", "stands up"]}, {"t": "Everybody ___s when the song starts.", "a": ["stand up", "stands up"]}], "set": 1}, {"id": "wakeup", "en": "wake up", "ru": "просыпаться, будить", "m": "2026-12", "ex": [{"t": "I ___ at seven every day.", "a": ["wake up"]}, {"t": "___! You’re late for school!", "a": ["wake up"]}], "set": 1}, {"id": "belate", "en": "be late", "ru": "опаздывать", "m": "2026-12", "ex": [{"t": "Hurry up! Don’t ___!", "a": ["be late", "late"]}, {"t": "Felix is never ___ for practice.", "a": ["late"]}], "set": 1}, {"id": "giveup", "en": "give up", "ru": "сдаваться", "m": "2026-12", "ex": [{"t": "Don’t ___! You can do it!", "a": ["give up", "gives up"]}, {"t": "Felix never ___s.", "a": ["give up", "gives up"]}], "set": 1}, {"id": "takephotos", "en": "take photos", "ru": "фотографировать", "m": "2026-12", "ex": [{"t": "Fans ___ at the concert.", "a": ["take photos"]}, {"t": "I like to ___ of my cat.", "a": ["take photos"]}], "set": 1}, {"id": "listento", "en": "listen to", "ru": "слушать", "m": "2026-12", "ex": [{"t": "I ___ Stray Kids every day.", "a": ["listen to"]}, {"t": "___ me, please!", "a": ["listen to"]}], "set": 1}, {"id": "overthink", "en": "overthink", "ru": "слишком много думать, накручивать себя", "m": "2026-12", "ex": [{"t": "Don’t ___. Everything is OK.", "a": ["overthink"]}, {"t": "I ___ before every test.", "a": ["overthink"]}], "set": 1}, {"id": "alone", "en": "alone", "ru": "один, в одиночестве", "m": "2026-12", "ex": [{"t": "My cat doesn’t like to be ___.", "a": ["alone"]}, {"t": "I sometimes walk ___ in the park.", "a": ["alone"]}], "set": 1}, {"id": "stay", "en": "stay", "ru": "оставаться", "m": "2026-12", "ex": [{"t": "___ at home — it’s raining.", "a": ["stay"]}, {"t": "Can you ___ with me?", "a": ["stay"]}], "set": 1}, {"id": "sad", "en": "sad", "ru": "грустный", "m": "2026-12", "ex": [{"t": "Why are you ___? — I miss my friend.", "a": ["sad"]}, {"t": "This song is very ___.", "a": ["sad"]}], "set": 1}, {"id": "afraid", "en": "be afraid of", "ru": "бояться", "m": "2026-12", "ex": [{"t": "I ___ spiders.", "a": ["am afraid of", "'m afraid of"]}, {"t": "My cat ___ the vacuum cleaner.", "a": ["is afraid of", "'s afraid of"]}], "set": 1}, {"id": "sphynx", "en": "sphynx", "ru": "сфинкс", "m": "2026-12", "ex": [{"t": "A ___ is a cat with no fur.", "a": ["sphynx"]}, {"t": "My friend has a ___ called Bob.", "a": ["sphynx"]}], "set": 1}, {"id": "hairless", "en": "hairless", "ru": "без шерсти", "m": "2026-12", "ex": [{"t": "A sphynx is a ___ cat.", "a": ["hairless"]}, {"t": "Her cat is ___, so it’s always cold.", "a": ["hairless"]}], "set": 1}, {"id": "skin", "en": "skin", "ru": "кожа", "m": "2026-12", "ex": [{"t": "A sphynx has soft pink ___.", "a": ["skin"]}, {"t": "Felix has beautiful ___.", "a": ["skin"]}], "set": 1}, {"id": "wrinkles", "en": "wrinkles", "ru": "морщины", "m": "2026-12", "ex": [{"t": "My sphynx has a lot of ___.", "a": ["wrinkles"]}, {"t": "Grandma has ___ on her face.", "a": ["wrinkles"]}], "set": 1}, {"id": "ears", "en": "ears", "ru": "уши", "m": "2026-12", "ex": [{"t": "A sphynx has very big ___.", "a": ["ears"]}, {"t": "Cats can move their ___.", "a": ["ears"]}], "set": 1}, {"id": "eyes", "en": "eyes", "ru": "глаза", "m": "2026-12", "ex": [{"t": "Felix has beautiful brown ___.", "a": ["eyes"]}, {"t": "My cat has green ___.", "a": ["eyes"]}], "set": 1}, {"id": "whiskers", "en": "whiskers", "ru": "усы (у кошки)", "m": "2026-12", "ex": [{"t": "A cat has long ___ on its face.", "a": ["whiskers"]}, {"t": "Don’t cut the cat’s ___!", "a": ["whiskers"]}], "set": 1}, {"id": "nose", "en": "nose", "ru": "нос", "m": "2026-12", "ex": [{"t": "My cat has a pink ___.", "a": ["nose"]}, {"t": "The kitten touches me with its ___.", "a": ["nose"]}], "set": 1}, {"id": "paws", "en": "paws", "ru": "лапы", "m": "2026-12", "ex": [{"t": "Cats wash their faces with their ___.", "a": ["paws"]}, {"t": "My cat has white ___.", "a": ["paws"]}], "set": 1}, {"id": "claws", "en": "claws", "ru": "когти", "m": "2026-12", "ex": [{"t": "Cats have sharp ___.", "a": ["claws"]}, {"t": "My cat scratches the sofa with its ___.", "a": ["claws"]}], "set": 1}, {"id": "tail", "en": "tail", "ru": "хвост", "m": "2026-12", "ex": [{"t": "My cat has a long black ___.", "a": ["tail"]}, {"t": "A happy dog wags its ___.", "a": ["tail"]}], "set": 1}, {"id": "belly", "en": "belly", "ru": "живот, пузико", "m": "2026-12", "ex": [{"t": "My cat likes it when I touch its ___.", "a": ["belly"]}, {"t": "I ate too much — my ___ is full!", "a": ["belly"]}], "set": 1}, {"id": "fur", "en": "fur", "ru": "шерсть, мех", "m": "2026-12", "ex": [{"t": "My cat has soft white ___.", "a": ["fur"]}, {"t": "A sphynx has no ___.", "a": ["fur"]}], "set": 1}, {"id": "kitten", "en": "kitten", "ru": "котёнок", "m": "2026-12", "ex": [{"t": "A baby cat is a ___.", "a": ["kitten"]}, {"t": "The ___ plays with a ball.", "a": ["kitten"]}], "set": 1}, {"id": "meow", "en": "meow", "ru": "мяукать", "m": "2026-12", "ex": [{"t": "Cats say “___”.", "a": ["meow", "meows"]}, {"t": "My cat ___s when it is hungry.", "a": ["meow", "meows"]}], "set": 1}, {"id": "owner", "en": "an owner", "ru": "хозяин", "m": "2026-12", "ex": [{"t": "Who is the ___ of this cat?", "a": ["an owner"]}, {"t": "I am the ___ of two kittens.", "a": ["an owner"]}], "set": 1}, {"id": "feed", "en": "feed", "ru": "кормить", "m": "2026-12", "ex": [{"t": "I ___ my cat twice a day.", "a": ["feed"]}, {"t": "Don’t ___ the cat chocolate!", "a": ["feed"]}], "set": 1}, {"id": "leave", "en": "leave", "ru": "оставлять", "m": "2026-12", "ex": [{"t": "Don’t ___ your cat alone for a long time.", "a": ["leave"]}, {"t": "I ___ home at eight.", "a": ["leave"]}], "set": 1}, {"id": "fragile", "en": "fragile things", "ru": "хрупкие вещи", "m": "2026-12", "ex": [{"t": "Cats break ___ — be careful!", "a": ["fragile things"]}, {"t": "Glass cups are ___.", "a": ["fragile things"]}], "set": 1}, {"id": "spotty", "en": "spotty", "ru": "пятнистый", "m": "2026-12", "ex": [{"t": "My cat is white and ___.", "a": ["spotty"]}, {"t": "A ___ dog is called a Dalmatian.", "a": ["spotty"]}], "set": 1}, {"id": "twoweeks", "en": "every two weeks", "ru": "раз в две недели", "m": "2026-12", "ex": [{"t": "I wash my cat ___.", "a": ["every two weeks"]}, {"t": "We have a test ___.", "a": ["every two weeks"]}], "set": 1}, {"id": "yearhalf", "en": "a year and a half", "ru": "полтора года", "m": "2026-12", "ex": [{"t": "My kitten is ___ old now.", "a": ["a year and a half"]}, {"t": "I learn English for ___.", "a": ["a year and a half"]}], "set": 1}, {"id": "helpless", "en": "helpless", "ru": "беспомощный", "m": "2026-12", "ex": [{"t": "A baby kitten is ___.", "a": ["helpless"]}, {"t": "Without my phone I’m ___!", "a": ["helpless"]}], "set": 1}], "situations": [{"t": "You are in a supermarket and you can’t find the milk. What do you ask?", "a": "wherefind"}, {"t": "Your friend asks how much your new phone was. You don’t want to say.", "a": "business"}, {"t": "You pay for your food here in the supermarket.", "a": "checkout"}, {"t": "Somebody takes your bag and runs away.", "a": "thief"}, {"t": "You cut this vegetable and you cry.", "a": "onion"}, {"t": "You need it to bake bread or a cake. It’s white.", "a": "flour"}, {"t": "You make the water very hot — 100 degrees.", "a": "boil"}, {"t": "You put chocolate in a hot pan, and it becomes liquid.", "a": "melt"}, {"t": "On Halloween you put a candle inside it. It has a funny face.", "a": "jackolantern"}, {"t": "Children go from door to door on Halloween and say this.", "a": "trickortreat"}, {"t": "At a Stray Kids concert you hold it and it shines.", "a": "lightstick"}, {"t": "Your alarm rings at 7 a.m. You open your eyes.", "a": "wakeup"}, {"t": "You think and think and think about one small problem.", "a": "overthink"}, {"t": "This cat has no fur and a lot of wrinkles.", "a": "sphynx"}, {"t": "A baby cat.", "a": "kitten"}, {"t": "You give your cat food.", "a": "feed"}, {"t": "Glass cups and vases. Cats like to break them!", "a": "fragile"}, {"t": "The lesson starts at 5, but you come at 5:20.", "a": "belate"}, {"t": "The bus is in the street, and people in costumes walk and dance.", "a": "parade"}, {"t": "It’s very hard, but you say: “OK, I can’t. I stop.”", "a": "giveup"}, {"t": "You take a camera and click-click-click at the concert.", "a": "takephotos"}, {"t": "Ice cream and frozen pizza are here.", "a": "frozen"}, {"t": "Milk, cheese and yogurt are here.", "a": "dairy"}, {"t": "Your cat has these on its face. They are long.", "a": "whiskers"}], "texts": [{"title": "Felix’s brownie day", "sub": "Феликс печёт брауни — по шагам.", "m": "2026-12", "t": "Felix [always] bakes brownies for the members. He [usually] goes to the supermarket first. At the [checkout] he says: “I need [flour] and chocolate!” At home he reads the recipe. [Step] one: [heat] the oven. [Melt] the chocolate and [stir] it. [Pour] it into a bowl and [add] two eggs. [Mix] everything, [put] it in the oven and [bake] for thirty minutes. Then he [cut]s the brownies into a [piece] for every member. Changbin [never] says no to brownies!", "au": "audio/t_2026-12_0.mp3", "set": 1}, {"title": "Halloween at the dorm", "sub": "Хэллоуин у Stray Kids.", "m": "2026-12", "t": "On Halloween Stray Kids [decorate] the dorm. Han puts a [spider web] on the door, and Felix makes a [jack-o-lantern] from a big [pumpkin]. They [carve] a funny face and put a [candle] inside. Felix’s [costume] is a [witch], Hyunjin is a [ghost], and I.N. is a [skeleton]. At night somebody [knock]s on the door: “[Trick or treat]!” They give the kids [candy]. Then they watch a [scary] movie about a [haunted house]. Seungmin [is afraid of] the dark, so they don’t [turn off] the light. They [celebrate] until midnight!", "au": "audio/t_2026-12_1.mp3", "set": 1}, {"title": "My sphynx Bob", "sub": "История про кота-сфинкса.", "m": "2026-12", "t": "My friend has a [sphynx]. His name is Bob. Bob is [hairless]: he has no [fur], only soft pink [skin] with a lot of [wrinkles]. He has very big [ears], green [eyes], long [whiskers] and a small pink [nose]. He likes it when I touch his [belly]. When he is hungry, he [meow]s. His [owner] [feed]s him twice a day. Bob has sharp [claws], and he breaks [fragile things]! He doesn’t like to [stay] [alone] — he gets [sad]. When he was a [kitten], he was [helpless]. Now he is [a year and a half] old.", "au": "audio/t_2026-12_2.mp3", "set": 1}]};
+const KEY = 'mywords_стася';
+const SPK = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+const W = {}; DATA.words.forEach(w => W[w.id] = w);
+const syn = id => DATA.words.filter(x => x.g && x.g === W[id].g && x.id !== id);
+const byEn = t => DATA.words.find(x => x.en.toLowerCase().replace(/[.,!?]/g, '').trim() === t.toLowerCase().replace(/[.,!?]/g, '').trim());
+const st = {k:{}, m:{}};  // only for this visit: mistakes make a word come up more often
+const save = () => {}, prog = () => {};
+const SES = {ok: 0, n: 0};  // accuracy for this visit only
+function stat(good) { SES.n++; if (good) SES.ok++; const p = Math.round(SES.ok / SES.n * 100), el = document.getElementById('ses');
+  el.className = 'ses ' + (p >= 85 ? 'hi' : p >= 60 ? 'mid' : 'lo'); document.getElementById('sesV').textContent = p + '%';
+  document.getElementById('sesN').textContent = 'верно ' + SES.ok + ' из ' + SES.n; }
+const miss = id => { st.m[id] = (st.m[id] || 0) + 1; };
+const hit = id => { if (st.m[id]) st.m[id]--; };
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CYR = {'а':'a','е':'e','о':'o','р':'p','с':'c','у':'y','х':'x','к':'k','м':'m','т':'t','і':'i','в':'b','н':'h'};
+const norm = s => s.normalize('NFKC').toLowerCase().replace(/[аеорсухкмтівн]/g, c => CYR[c]).replace(/[’‘`´]/g, "'").replace(/[‐-―]/g, '-').replace(/[.,!?;:“”"«»]/g, '').replace(/\s+/g, ' ').trim();
+const core = s => norm(s).replace(/^(to|a|an|the) /, '');
+const img = id => 'img/' + id + '.jpg';
+let cur = null;
+function say(src) { if (cur) cur.pause(); cur = new Audio(src); cur.play(); }
+const spk = id => { const b = h('button', 'spk', SPK); b.title = 'Послушать'; b.onclick = e => { e.stopPropagation(); say('audio/w_' + id + '.mp3'); }; return b; };
+function player(src) {
+  const p = h('div', 'pl'), b = h('button', 'spk', PLAY), r = h('input'), t = h('span', 'tm', '0:00');
+  r.type = 'range'; r.min = 0; r.max = 100; r.step = 0.1; r.value = 0;
+  const a = new Audio(src); const f = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  b.onclick = () => { if (a.paused) { if (cur && cur !== a) cur.pause(); cur = a; a.play(); } else a.pause(); };
+  a.onplay = () => b.innerHTML = PAUSE; a.onpause = a.onended = () => b.innerHTML = PLAY;
+  a.ontimeupdate = () => { if (a.duration) { r.value = a.currentTime / a.duration * 100; t.textContent = f(a.currentTime) + ' / ' + f(a.duration); } };
+  r.oninput = () => { if (a.duration) a.currentTime = r.value / 100 * a.duration; };
+  p.append(b, r, t); p.audio = a; return p;
+}
+/* filters */
+let F = String(Object.keys(DATA.sets).length);
+function words() {
+  if (F === 'hard') return DATA.words.filter(w => st.m[w.id] > 0 && !st.k[w.id]);
+  return F === 'all' ? DATA.words : DATA.words.filter(w => String(w.set) === F);
+}
+function pick(list, n) {  // weighted: difficult words come up more often
+  const pool = list.map(w => ({w, s: Math.random() ** (1 / (1 + 3 * (st.m[w.id] || 0) - (st.k[w.id] ? .6 : 0)))}));
+  return pool.sort((a, b) => b.s - a.s).slice(0, n).map(x => x.w);
+}
+function prog_unused() {
+  const L = F === 'all' || F === 'hard' ? DATA.words : DATA.words.filter(w => String(w.set) === F);
+  const all = L.length, k = L.filter(w => st.k[w.id]).length, hd = L.filter(w => st.m[w.id] > 0 && !st.k[w.id]).length;
+  $('#pk').textContent = 'Знаю: ' + k + ' из ' + all; $('#pbar').style.width = (k / all * 100) + '%'; $('#ph').textContent = 'Трудных: ' + hd;
+}
+function drawFilters() {
+  const box = $('#filters'); box.innerHTML = '';
+  const opts = [];
+  Object.keys(DATA.sets).sort((a, b) => b - a).forEach((k, i) => opts.push([k, DATA.sets[k] + (i ? '' : ' · сейчас')]));
+  if (opts.length > 1) opts.push(['all', 'Все наборы вместе']);
+  opts.forEach(([v, l]) => { const b = h('button', F === v ? 'on' : '', l); b.onclick = () => { F = v; drawFilters(); prog(); run(); }; box.append(b); });
+}
+/* modes */
+const MODES = [
+  ['list', 'Все слова', 'список с картинками'], ['cards', 'Карточки', 'переверни и проверь себя'], ['match', 'Пары', 'слово и перевод'], ['choose', 'Перевод', 'выбери правильный'],
+  ['write', 'Напиши', 'слово по переводу'], ['sent', 'Предложения', 'впиши слово по смыслу'], ['situ', 'Ситуации', 'какое слово подходит?'], ['text', 'Текст', 'вставь слова в историю'], ['listen', 'Слушай', 'услышь и напиши']];
+let M = 'list';
+function drawModes() {
+  const box = $('#modes'); box.innerHTML = '';
+  MODES.forEach(([v, l, s], i) => { const b = h('button', M === v ? 'on' : '', l + '<small>' + s + '</small>'); b.onclick = () => { M = v; drawModes(); run(); }; box.append(b); });
+}
+function head(title, sub, cnt) { const S = $('#stage'); S.innerHTML = ''; S.append(h('h2', '', (cnt ? '<span class="cnt">' + cnt + '</span>' : '') + title)); if (sub) S.append(h('p', 'sub', sub)); return S; }
+let RUN = 0;
+function run(first) {
+  RUN++; if (cur) cur.pause();
+  const L = words();
+  if (!L.length) { head('Пусто', F === 'hard' ? 'Трудных слов пока нет. Отлично!' : 'Здесь пока нет слов.'); return; }
+  ({list, cards, match, choose, write, sent, situ, text, listen})[M](L);
+  if (!first && window.innerWidth < 700) $('#stage').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function finish(S, ok, n, again) {
+  S.innerHTML = '';
+  const r = h('div', 'res', '<div class="big">' + ok + ' / ' + n + '</div><p>' + (ok === n ? 'Идеально!' : ok >= n * .7 ? 'Отлично, почти всё!' : 'Попробуй ещё раз: слова с ошибками будут попадаться чаще.') + '</p>');
+  const b = h('button', 'btn', 'Ещё раз'); b.onclick = again; r.append(b); S.append(r);
+}
+/* 0 list */
+function list(L) {
+  const S = head('Все слова', 'Нажми на карточку, чтобы послушать.', L.length + ' слов');
+  const g = h('div', 'list');
+  L.forEach(w => { const it = h('div', 'it', '<img loading="lazy" src="' + img(w.id) + '" alt=""><div><span class="lsp">' + SPK + '</span>' + esc(w.en) + '<small>' + esc(w.ru) + '</small></div>'); it.onclick = () => say('audio/w_' + w.id + '.mp3'); g.append(it); });
+  S.append(g);
+}
+/* 1 cards */
+let CD = 'en';
+function cards(L) {
+  const deck = pick(L, L.length), total = deck.length; let i = 0, known = 0;
+  const S = head('Карточки', CD === 'en' ? 'Посмотри на слово и вспомни перевод. Нажми на карточку, чтобы перевернуть.' : 'Посмотри на русское слово и вспомни, как это по-английски. Нажми на карточку, чтобы проверить.');
+  const sw = h('div', 'chips'); [['en', 'Английский → русский'], ['ru', 'Русский → английский']].forEach(([v, l]) => { const b = h('button', CD === v ? 'on' : '', l); b.onclick = () => { CD = v; cards(L); }; sw.append(b); });
+  sw.style.marginBottom = '14px'; S.append(sw);
+  const box = h('div'); S.append(box);
+  function show() {
+    if (i >= deck.length) { finish(S, known, total, () => cards(L)); return; }
+    const w = deck[i], e = w.ex[0];
+    box.innerHTML = ''; $('h2', S).innerHTML = '<span class="cnt">' + (i + 1) + ' / ' + deck.length + '</span>Карточки';
+    const fc = h('div', 'fc'), inn = h('div', 'in'), fr = h('div', 'side'), bk = h('div', 'side back');
+    fr.append(h('img', 'ph')); fr.lastChild.src = img(w.id);
+    const fill = e.t.startsWith('___') ? e.a[0].charAt(0).toUpperCase() + e.a[0].slice(1) : e.a[0];
+    const exs = '<div class="exs">' + esc(e.t).replace('___', '<b>' + esc(fill) + '</b>') + '</div>';
+    if (CD === 'en') {
+      const ww = h('div', 'w', '<span>' + esc(w.en) + '</span>'); ww.append(spk(w.id)); fr.append(ww, h('div', 'hint', 'нажми, чтобы перевернуть'));
+      bk.innerHTML = '<div class="ru">' + esc(w.ru) + '</div>' + exs;
+    } else {
+      fr.append(h('div', 'w', '<span>' + esc(w.ru) + '</span>'), h('div', 'hint', 'вспомни по-английски и нажми, чтобы проверить'));
+      const en = h('div', 'ru', esc(w.en) + ' '); en.append(spk(w.id)); bk.append(en); bk.insertAdjacentHTML('beforeend', exs);
+    }
+    inn.append(fr, bk); fc.append(inn); let heard = false;
+    fc.onclick = () => { fc.classList.toggle('flip'); if (CD === 'ru' && !heard) { heard = true; say('audio/w_' + w.id + '.mp3'); } };
+    const r = h('div', 'row'), y = h('button', 'btn', 'Знаю'), n = h('button', '', 'Ещё повторю');
+    y.onclick = () => { known++; i++; show(); };
+    n.onclick = () => { deck.push(w); i++; show(); };
+    r.append(n, y); box.append(fc, r); if (CD === 'en') say('audio/w_' + w.id + '.mp3');
+  }
+  show();
+}
+/* 2 match */
+function match(L) {
+  const set = pick(L, Math.min(6, L.length)); let done = 0, errs = 0, sel = null; const me = RUN;
+  const S = head('Пары', 'Нажми на слово, потом на его перевод.', '0 / ' + set.length);
+  const g = h('div', 'mgrid'), a = h('div', 'mcol'), b = h('div', 'mcol'); g.append(a, b); S.append(g);
+  shuf(set).forEach(w => { const x = h('button', '', '<img src="' + img(w.id) + '" alt=""><span>' + esc(w.en) + '</span>'); x.dataset.id = w.id; x.onclick = () => { if (x.classList.contains('done')) return; a.querySelectorAll('.sel').forEach(e => e.classList.remove('sel')); x.classList.add('sel'); sel = x; say('audio/w_' + w.id + '.mp3'); }; a.append(x); });
+  shuf(set).forEach(w => { const y = h('button', '', '<span>' + esc(w.ru) + '</span>'); y.onclick = () => {
+    if (!sel || y.classList.contains('done')) return;
+    if (sel.dataset.id === w.id) { sel.classList.remove('sel'); sel.classList.add('done'); y.classList.add('done'); hit(w.id); stat(true); sel = null; done++; $('.cnt', S).textContent = done + ' / ' + set.length;
+      if (done === set.length) setTimeout(() => me === RUN && finish(S, set.length - Math.min(errs, set.length), set.length, () => match(L)), 600); }
+    else { errs++; miss(sel.dataset.id); stat(false); [sel, y].forEach(e => { e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); }); }
+  }; b.append(y); });
+}
+/* generic one-by-one quiz */
+function quiz(title, sub, items, render) {
+  let i = 0, ok = 0; const me = RUN; const S = head(title, sub); const box = h('div', 'qbox'); S.append(box);
+  const next = () => { if (me !== RUN) return; if (i >= items.length) { finish(S, ok, items.length, () => run()); return; } $('h2', S).innerHTML = '<span class="cnt">' + (i + 1) + ' / ' + items.length + '</span>' + title; box.innerHTML = ''; render(box, items[i], good => { if (good) ok++; i++; const nb = h('button', 'btn nxt', 'Дальше →'); nb.onclick = next; const r = h('div', 'row'); r.append(nb); box.append(r); setTimeout(() => { nb.focus({preventScroll: true}); }, 30); }); };
+  next();
+}
+function options(box, right, pool, label, onDone, id) {
+  const wrong = shuf(pool.filter(w => w.id !== right.id && !(right.g && w.g === right.g))).slice(0, 3);
+  const o = h('div', 'opts'); let locked = false;
+  shuf([right, ...wrong]).forEach(w => { const b = h('button', '', esc(label(w))); b.onclick = () => {
+    if (locked) return; locked = true;
+    if (w.id === right.id) { b.classList.add('right'); hit(id); stat(true); onDone(true); }
+    else { b.classList.add('wrong'); [...o.children].find(x => x.textContent === label(right)).classList.add('right'); miss(id); stat(false); onDone(false); }
+  }; o.append(b); });
+  box.append(o);
+}
+const poolFor = L => L.length >= 4 ? L : DATA.words;
+/* 3 choose */
+function choose(L) {
+  const items = pick(L, Math.min(10, L.length)).map((w, i) => ({w, dir: i % 2}));
+  quiz('Перевод', 'Выбери правильный вариант.', items, (box, {w, dir}, done) => {
+    const hd = h('div', 'qhead', '<img src="' + img(w.id) + '" alt="">'); const t = h('div', 't', dir ? esc(w.ru) + '<small>как это по-английски?</small>' : esc(w.en) + '<small>что это значит?</small>');
+    hd.append(t); if (!dir) { hd.append(spk(w.id)); say('audio/w_' + w.id + '.mp3'); } box.append(hd);
+    options(box, w, poolFor(L), x => dir ? x.en : x.ru, good => { if (dir) say('audio/w_' + w.id + '.mp3'); done(good); }, w.id);
+  });
+}
+/* typed answer helper */
+function typed(box, answers, id, onDone, after) {
+  if (W[id] && W[id].g) answers = answers.concat(syn(id).map(x => x.en));  // synonyms count too
+  const fb = h('div', 'fb'); const inp = box.querySelector('.sent input') || (() => { const x = h('input', 'tin'); x.placeholder = 'напиши по-английски'; box.append(x); return x; })();
+  inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'off');
+  const r = h('div', 'row'), hint = h('button', '', 'Подсказка'), go = h('button', 'btn', 'Проверить'); r.append(hint, go); box.append(r, fb);
+  let hints = 0, locked = false;
+  hint.onclick = () => { hints++; const a = answers[0]; inp.value = a.slice(0, Math.min(a.length - 1, hints * 2 - 1)); inp.focus(); };
+  const check = () => {
+    if (locked || !inp.value.trim()) return; locked = true; go.disabled = hint.disabled = true; inp.readOnly = true;
+    const v = inp.value, base = W[id] ? W[id].en : '';
+    let good = answers.some(a => norm(a) === norm(v) || core(a) === core(v)), close = false;
+    if (!good && base && core(base) === core(v)) { good = true; close = true; }
+    fb.className = 'fb ' + (close ? 'warn' : good ? 'ok' : 'bad');
+    fb.innerHTML = close ? 'Почти! Слово верное, но здесь нужна форма: <b>' + esc(answers[0]) + '</b>' : good ? 'Верно!' : 'Правильно: <b>' + esc(answers[0]) + '</b>';
+    inp.style.borderColor = close ? 'var(--warn)' : good ? 'var(--ok)' : 'var(--bad)'; good && !hints ? hit(id) : !good && miss(id); stat(good);
+    if (after) after(good); onDone(good);
+  };
+  go.onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (locked) { const n = box.querySelector('.nxt'); if (n) n.click(); } else check(); } }; setTimeout(() => inp.focus({preventScroll: true}), 50);
+}
+/* 4 write */
+function write(L) {
+  quiz('Напиши', 'Напиши слово по-английски. Подсказка открывает первые буквы.', pick(L, Math.min(10, L.length)), (box, w, done) => {
+    box.append(h('div', 'qhead', '<img src="' + img(w.id) + '" alt=""><div class="t">' + esc(w.ru) + '<small>как это по-английски?</small></div>'));
+    typed(box, [w.en], w.id, done, () => { say('audio/w_' + w.id + '.mp3'); box.querySelector('.qhead').append(spk(w.id)); });
+  });
+}
+/* 5 sentences */
+function sentBox(box, e, w, ru) {
+  const s = h('div', 'sent'); const [a, b] = e.t.split('___'); s.append(document.createTextNode(a)); const inp = h('input'); inp.style.width = Math.max(8, e.a[0].length + 2) + 'ch'; s.append(inp);
+  if (ru) s.append(h('span', 'tr', ' (' + esc(w.ru) + ')'));
+  s.append(document.createTextNode(b)); box.append(s); return inp;
+}
+function sent(L) {
+  const items = pick(L, Math.min(10, L.length)).map(w => { const k = Math.random() * w.ex.length | 0; return {w, e: w.ex[k], k}; });
+  quiz('Предложения', 'Впиши слово, которое подходит по смыслу. После ответа предложение прозвучит целиком.', items, (box, {w, e, k}, done) => {
+    const src = 'audio/s_' + w.id + (k ? '_' + k : '') + '.mp3';
+    sentBox(box, e, w, true); typed(box, e.a, w.id, done, () => { say(src); const b = h('button', 'spk', SPK); b.title = 'Послушать ещё раз'; b.onclick = () => say(src); box.querySelector('.sent').append(' ', b); });
+  });
+}
+/* 6 situations */
+function situ(L) {
+  const ids = new Set(L.map(w => w.id)); const items = shuf(DATA.situations.filter(s => ids.has(s.a))).slice(0, 10);
+  if (!items.length) { head('Ситуации', 'Для этих слов ситуаций пока нет.'); return; }
+  quiz('Ситуации', 'Прочитай ситуацию и выбери слово, которое подходит.', items, (box, s, done) => {
+    box.append(h('div', 'situ', esc(s.t)));
+    options(box, W[s.a], poolFor(L), x => x.en, good => { say('audio/w_' + s.a + '.mp3'); done(good); }, s.a);
+  });
+}
+/* 7 texts: drag & drop + click */
+function text(L) {
+  const ms = new Set(L.map(w => w.set)); const TT = DATA.texts.filter(t => ms.has(t.set));
+  const S = head('Текст', 'Перетащи слова в пропуски. Можно и кликом: сначала слово, потом пропуск.');
+  if (!TT.length) { S.append(h('p', 'empty', 'Для этих слов текста пока нет.')); return; }
+  if (TT.length > 1) { const c = h('div', 'chips'); TT.forEach((t, i) => { const b = h('button', i ? '' : 'on', esc(t.title)); b.onclick = () => { c.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); one(t); }; c.append(b); }); S.append(c); }
+  const box = h('div'); S.append(box);
+  function one(t) {
+    box.innerHTML = ''; if (cur) cur.pause();
+    box.append(h('h2', '', esc(t.title)), h('p', 'sub', esc(t.sub || '')));
+    const bank = h('div', 'bank'), tx = h('div', 'text'); let sel = null, left = 0, errs = 0;
+    const parts = t.t.split(/\[([^\]]+)\]/); const answers = [];
+    parts.forEach((p, i) => { if (i % 2 === 0) tx.append(document.createTextNode(p)); else {
+      left++; answers.push(p); const sl = h('span', 'slot', '&nbsp;'); sl.dataset.a = p;
+      const put = word => { if (sl.classList.contains('ok')) return;
+        const wp = byEn(p), wd = byEn(word.dataset.w);
+        if (norm(word.dataset.w) === norm(p) || (wp && wd && wp.g && wp.g === wd.g)) { sl.className = 'slot ok'; sl.textContent = word.dataset.w; word.remove(); sel = null; tx.querySelectorAll('.armed').forEach(x => x.classList.remove('armed')); left--; const w = DATA.words.find(x => norm(x.en) === norm(p)); if (w) hit(w.id); stat(true); if (!left) done(); }
+        else { errs++; sl.classList.add('bad'); setTimeout(() => sl.classList.remove('bad'), 600); const w = DATA.words.find(x => norm(x.en) === norm(p)); if (w) miss(w.id); stat(false); } };
+      sl.onclick = () => { if (sel) put(sel); };
+      sl.ondragover = e => { e.preventDefault(); sl.classList.add('over'); }; sl.ondragleave = () => sl.classList.remove('over');
+      sl.ondrop = e => { e.preventDefault(); sl.classList.remove('over'); const w = bank.querySelector('[data-w="' + CSS.escape(e.dataTransfer.getData('text')) + '"]'); if (w) put(w); };
+      tx.append(sl); } });
+    shuf(answers).forEach(a => { const b = h('button', '', esc(a.charAt(0).toLowerCase() + a.slice(1))); b.dataset.w = a; b.draggable = true;
+      b.ondragstart = e => e.dataTransfer.setData('text', a);
+      b.onclick = () => { bank.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = b; tx.querySelectorAll('.slot:not(.ok)').forEach(x => x.classList.add('armed')); };
+      bank.append(b); });
+    const fb = h('div', 'fb');
+    function done() { fb.className = 'fb ok'; fb.textContent = 'Готово! Ошибок: ' + errs + '. Теперь послушай историю целиком.'; bank.remove(); }
+    box.append(bank, tx, fb, h('p', 'sub', 'Послушай историю:'), player(t.au));
+  }
+  one(TT[0]);
+}
+/* 8 listen */
+function listen(L) {
+  quiz('Слушай', 'Послушай предложение и впиши слово, которое пропущено.', pick(L, Math.min(10, L.length)), (box, w, done) => {
+    const p = player('audio/s_' + w.id + '.mp3'); box.append(p); const e = w.ex[0];
+    sentBox(box, e, w); typed(box, e.a, w.id, done); setTimeout(() => p.querySelector('button').click(), 150);
+  });
+}
+drawFilters(); drawModes(); prog(); run(true);
+</script></body></html>
